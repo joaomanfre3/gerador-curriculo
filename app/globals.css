@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* App neutro pra valorizar o "papel" do currículo */
+  --color-ink: #1e293b;
+  --color-accent: #334155; /* slate (cromo do app) */
+  --color-shell: #eceef2;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100dvh;
+  color: var(--color-ink);
+  background: var(--color-shell);
+}
+
+::selection {
+  background: #cbd5e1;
+  color: #1e293b;
+}
+
+/* ---- Impressão: sai apenas o currículo, ocupando a página ---- */
+@media print {
+  body {
+    background: #fff;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100%;
+  }
+}
